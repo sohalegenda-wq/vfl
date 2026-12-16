@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#d9eaff"><title>VFL · Football</title>
+<meta name="theme-color" content="#0b0b0a"><title>VFL · Football</title>
 <style>:root{--ink:#111827;--muted:#667085;--line:#e5e7eb;--blue:#1769ff;--surface:#fff;--canvas:#f7f8fa}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--canvas);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,sans-serif}button,select{font:inherit}button{cursor:pointer}.wrap{max-width:760px;margin:auto;padding:0 18px 100px}
 .top{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;margin:0 -18px;padding:14px 18px;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}.brand{font-size:21px;font-weight:850;letter-spacing:-1px}.sub{font-size:12px;color:var(--muted)}
@@ -17,12 +17,50 @@
 .match{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0;border-bottom:1px solid var(--line)}.match:last-child{border:0}.match-team{flex:1;font-weight:700}.score{font-size:18px;font-weight:850;white-space:nowrap}.match small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
 .leaders{display:flex;gap:6px;overflow:auto;margin-bottom:12px}.leaders button,.pill{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 11px;font-weight:700;color:var(--muted);white-space:nowrap}.leaders button.active{background:#111827;border-color:#111827;color:#fff}.leader-row{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line)}.leader-row:last-child{border:0}.leader-row small{display:block;color:var(--muted);margin-top:3px}.value{font-weight:850;font-size:17px}
 .empty{color:var(--muted);padding:22px 12px;text-align:center}.footer{text-align:center;color:var(--muted);font-size:11px;margin-top:28px}a{color:inherit}button:focus-visible,select:focus-visible{outline:3px solid #8bb6ff;outline-offset:2px}.club:focus-visible{outline-offset:-3px}
-@media(min-width:650px){.hero{padding:27px 0 23px}.hero h1{font-size:34px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}</style>
+@media(min-width:650px){.hero{padding:27px 0 23px}.hero h1{font-size:34px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+:root{--ink:#f4ead3;--muted:#b9ad96;--line:rgba(208,164,83,.23);--blue:#d2a34e;--surface:#171613;--canvas:#0b0b0a;--gold:#d7ad62;--gold2:#f0d49a;--night:#10100e}
+html{background:#0b0b0a}body{background:radial-gradient(ellipse at 50% -15%,#332719 0%,#15130f 38%,#090909 78%);color:var(--ink);overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;inset:-120px 0 0;pointer-events:none;z-index:1;background-image:radial-gradient(2px 2px at 18px 35px,rgba(255,255,255,.85) 50%,transparent 60%),radial-gradient(1.5px 1.5px at 88px 120px,rgba(244,224,184,.8) 50%,transparent 60%),radial-gradient(2px 2px at 170px 70px,rgba(255,255,255,.7) 50%,transparent 60%),radial-gradient(1px 1px at 230px 160px,rgba(255,255,255,.75) 50%,transparent 60%);background-size:270px 210px;animation:vflSnow 18s linear infinite}
+body:after{opacity:.45;background-size:340px 280px;animation-duration:27s;animation-direction:reverse}
+@keyframes vflSnow{to{transform:translateY(210px)}}
+.wrap{position:relative;z-index:2}
+.top{background:rgba(12,12,10,.92);border-bottom:1px solid rgba(215,173,98,.3);backdrop-filter:blur(16px)}
+.brand{color:var(--gold2);letter-spacing:.04em;text-shadow:0 1px 18px rgba(215,173,98,.18)}
+.sub{color:var(--muted)}
+.top:after{content:"";position:absolute;left:18px;right:18px;bottom:-1px;height:2px;background:linear-gradient(90deg,transparent,#c99a4b,#f1d59c,#c99a4b,transparent);opacity:.7}
+.hero{position:relative;margin:18px 0 22px;padding:28px 20px 25px;border:1px solid rgba(215,173,98,.38);border-radius:20px;background:linear-gradient(145deg,rgba(36,30,21,.98),rgba(12,12,10,.98));box-shadow:0 16px 44px rgba(0,0,0,.28);overflow:hidden}
+.hero:before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,#8c6127,#f1d69c,#a87834)}
+.hero:after{content:"";position:absolute;right:-35px;top:-65px;width:190px;height:190px;border:1px solid rgba(215,173,98,.15);border-radius:50%;box-shadow:0 0 0 18px rgba(215,173,98,.035),0 0 0 38px rgba(215,173,98,.025)}
+.eyebrow{color:var(--gold);letter-spacing:.16em}.hero h1{color:#f6e7c6;text-shadow:0 2px 20px rgba(215,173,98,.16)}.hero p{color:#c4b89f}
+.section h2{color:#f3e7cf}.section-head small{color:var(--muted)}
+.panel,.grid,.player{background:linear-gradient(155deg,#1d1b17,#121210);border:1px solid rgba(215,173,98,.22);color:var(--ink);box-shadow:0 10px 30px rgba(0,0,0,.16)}
+.grid{border-top:1px solid var(--line)}
+.club{background:transparent;color:var(--ink);border-bottom:1px solid rgba(215,173,98,.15);padding:14px 8px}
+.club:hover{background:rgba(215,173,98,.07)}
+.club strong,.player strong{color:#f1e4ca}.club small,.player small{color:var(--muted)}
+.club .crest{background:#29241b;color:var(--gold2);border:1px solid rgba(215,173,98,.25)}
+.club-head .crest{background:#29241b;color:var(--gold2)}
+.select{background:#11110f;color:var(--ink);border-color:rgba(215,173,98,.3)}
+.player{background:#171613}.player-photo{background:linear-gradient(145deg,#29251d,#11110f)}
+.table th{color:#b8a98c}.table td{border-color:rgba(215,173,98,.17);color:#eadfc9}.team-cell img{background:#fff;border-radius:50%}
+.match{border-color:rgba(215,173,98,.16)}.match small{color:var(--muted)}.score{color:var(--gold2)}
+.pill,.leaders button{background:#1b1915;border-color:rgba(215,173,98,.25);color:#d6c6a8}
+.leaders button.active{background:linear-gradient(135deg,#e5c17b,#a97832);border-color:#e5c17b;color:#17120a}
+.value{color:var(--gold2)}
+.nav{background:rgba(12,12,10,.96);border-color:rgba(215,173,98,.3);backdrop-filter:blur(18px)}
+.nav button{color:#b9ad96}.nav button.active{background:linear-gradient(135deg,#e5c17b,#a97832);color:#17120a}
+.empty{color:var(--muted)}
+.footer{color:#8f826c}
+button:focus-visible,select:focus-visible{outline-color:#e5c17b}
+.panel{position:relative;overflow:hidden}
+.panel:before{content:"";position:absolute;left:12px;right:12px;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(242,215,164,.65),transparent)}
+@media(prefers-reduced-motion:reduce){body:before,body:after{animation:none}}
+</style>
 </head>
 <body><main class="wrap">
-<header class="top"><div><div class="brand">VFL</div><div class="sub">Virtual Football League</div></div><div class="sub">2026/27</div></header>
+<header class="top"><div><div style="display:flex;align-items:center;gap:11px"><img src="/IMG_7986.jpeg" alt="VFL" style="width:44px;height:44px;object-fit:cover;border-radius:11px;border:1px solid rgba(215,173,98,.45)"><div><div class="brand">VFL</div><div class="sub">Virtual Football League</div></div></div></div><div class="sub">2026/27</div></header>
 <nav class="nav" id="nav"><button class="active" data-tab="clubs">Клубы</button><button data-tab="table">Таблица</button><button data-tab="matches">Матчи</button><button data-tab="stats">Статистика</button></nav>
-<section class="hero"><div class="eyebrow">Season 2026/27</div><h1>Virtual Football League</h1><p>Клубы, матчи и статистика сезона в одном месте.</p></section>
+<section class="hero"><div class="eyebrow">✦ Season 2026/27 · Winter Edition</div><h1>Virtual Football League</h1><p>Клубы, матчи и статистика сезона в одном месте.</p></section>
 <section class="section" id="view"></section>
 <div class="footer">VFL · Virtual Football League</div>
 </main>
