@@ -29,6 +29,8 @@
 <label>События матча, по одному JSON-объекту на строку</label><textarea id="events" placeholder='{"minute":12,"type":"goal","club_id":"ID_КЛУБА","player_name":"Игрок","related_player_name":"Ассистент"}'></textarea>
 <p class="hint">Типы: goal, yellow, red, injury, substitution. Для гола related_player_name — ассистент. Для карточки или замены укажи player_name и detail.</p>
 <div class="actions"><button class="btn primary" id="saveResult">Сохранить результат и события</button></div>
+<label>Статистика игроков матча, JSON по одному игроку на строку</label><textarea id="playerStats" placeholder='{"club_id":"ID_КЛУБА","player_name":"Игрок","saves":4,"tackles":3,"interceptions":2,"shots":1,"passes":25,"minutes":90}'></textarea>
+<div class="actions"><button class="btn" id="saveStats">Сохранить статистику игроков</button></div>
 </section>
 </div></main>
 <script>
