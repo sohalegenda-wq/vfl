@@ -2,6 +2,24 @@
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#d9eaff"><title>VFL · Admin</title>
 <style>
 :root{--ink:#142b49;--muted:#60758d;--line:#c8dced;--blue:#2876d1;--paper:rgba(255,255,255,.9)}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 0%,#f7fbff,#e5f2ff 48%,#d2e6fb);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}.wrap{max-width:850px;margin:auto;padding:20px 15px 60px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.brand{font-size:30px;font-weight:950;letter-spacing:-1px}.muted,small{color:var(--muted)}.panel{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:17px;margin:13px 0;box-shadow:0 12px 34px #2a5b9118}.tabs{display:flex;gap:8px;overflow:auto}.tabs button,.btn{border:1px solid var(--line);border-radius:14px;padding:11px 14px;background:#f8fcff;color:var(--ink);font-weight:750;white-space:nowrap}.btn.primary{background:linear-gradient(110deg,#2467c5,#2caee5);color:white;border:0}.tabs button.active{background:#d9edff;border-color:#82b6e8}h2{margin:0 0 14px;font-size:22px}label{display:block;font-size:12px;font-weight:800;color:var(--muted);margin:12px 0 6px}input,select,textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;background:#f8fcff;color:var(--ink);font:inherit}textarea{min-height:125px;resize:vertical;font-family:ui-monospace,monospace;font-size:12px}.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.hidden{display:none!important}.item{padding:12px 0;border-bottom:1px solid #e0ebf5;display:flex;justify-content:space-between;gap:12px;align-items:center}.item:last-child{border:0}.status{padding:10px 12px;border-radius:12px;background:#e8f4ff;color:#285a8e;font-size:13px;margin:12px 0}.danger{color:#a33}.hint{font-size:12px;color:var(--muted);line-height:1.5}.playerline{padding:9px;border:1px solid var(--line);border-radius:12px;margin:7px 0;background:#f9fcff}@media(max-width:520px){.row{grid-template-columns:1fr}}
+
+:root{--ink:#101522;--muted:#788195;--line:rgba(20,35,65,.09);--blue:#1769ff;--paper:rgba(255,255,255,.84)}
+body{background:radial-gradient(ellipse at 50% -15%,#e6efff 0,transparent 48%),#f5f7fb;color:#101522;font:500 15px/1.48 -apple-system,BlinkMacSystemFont,"SF Pro Display","Manrope",system-ui,sans-serif;letter-spacing:-.012em}
+.wrap{max-width:620px;padding:16px 16px 60px}
+.top{position:sticky;top:0;z-index:30;margin:-16px -16px 14px;padding:12px 16px;background:rgba(248,250,255,.82);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border-bottom:1px solid rgba(20,35,65,.06)}
+.brand{font-size:20px;font-weight:850;letter-spacing:-.065em}
+small,.muted{color:#788195}
+.panel{background:rgba(255,255,255,.84);border:1px solid rgba(255,255,255,.9);border-radius:23px;padding:20px;box-shadow:0 12px 38px rgba(21,39,75,.07);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.tabs{display:flex;gap:7px;overflow:auto;scrollbar-width:none;padding:3px 0 9px}.tabs::-webkit-scrollbar{display:none}
+.tabs button{border:1px solid rgba(20,35,65,.09);border-radius:999px;padding:9px 15px;background:#fff;color:#687287;font-size:12px;font-weight:750}
+.tabs button.active{background:#111827;border-color:#111827;color:#fff}
+.btn{border:0;border-radius:15px;padding:13px 17px;background:linear-gradient(180deg,#3180ff,#0754df);color:#fff;font-size:14px;font-weight:750;box-shadow:0 7px 16px rgba(23,105,255,.18)}
+.btn.primary{background:linear-gradient(180deg,#3180ff,#0754df);color:#fff}
+input,select,textarea{border:1px solid #e2e7f0;border-radius:14px;background:#fff;color:#101522;padding:13px 14px;font-size:14px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#78aaff;box-shadow:0 0 0 4px rgba(23,105,255,.1)}
+.status{border-radius:14px;background:#edf3ff;color:#155ee8}
+.hint{color:#788195}
+
 </style></head><body><main class="wrap">
 <header class="top"><div><div class="brand">VFL Admin</div><small>Управление лигой</small></div><a href="/" style="color:var(--blue);font-weight:800">Открыть сайт ↗</a></header>
 <section class="panel" id="auth"><h2>Доступ администратора</h2><label>ADMIN_TOKEN / токен администратора</label><input id="token" type="password" autocomplete="current-password" placeholder="Bearer token"><div class="actions"><button class="btn primary" id="connect">Войти</button></div><div class="hint">Токен хранится только в текущей вкладке браузера.</div></section>
