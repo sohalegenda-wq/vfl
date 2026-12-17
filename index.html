@@ -58,15 +58,25 @@ body:before,body:after{content:"";position:fixed;inset:-110px 0 0;pointer-events
 @media(max-width:430px){.wrap{padding-left:14px;padding-right:14px}.grid{gap:8px;padding:8px}.club{min-height:112px;padding:13px 10px;gap:8px}.club .crest,.club img{width:36px;height:36px}.hero{padding:24px 18px}.winterbar{grid-template-columns:1fr}.countdown{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){body:before,body:after{animation:none!important}}
 
+
+.tg-profile{display:flex;align-items:center;gap:8px;min-width:0;max-width:48%;padding:5px 8px 5px 5px;border:1px solid rgba(215,173,98,.28);border-radius:16px;background:linear-gradient(145deg,#211b11,#100f0d)}
+.tg-avatar{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,#e8ca8d,#a97832);color:#17120a;font-weight:900;overflow:hidden}
+.tg-avatar img{width:100%;height:100%;object-fit:cover}
+.tg-user-meta{min-width:0;display:flex;flex-direction:column;line-height:1.2}
+.tg-user-meta strong{max-width:125px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:#f2e4c7}
+.tg-user-meta small{margin-top:3px;max-width:125px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;color:var(--gold)}
+@media(max-width:390px){.tg-profile{max-width:45%;gap:6px}.tg-user-meta strong{max-width:88px;font-size:11px}.tg-user-meta small{max-width:88px;font-size:9px}.tg-avatar{width:32px;height:32px}}
+
 </style>
 </head>
 <body><main class="wrap">
-<header class="top"><div><div style="display:flex;align-items:center;gap:11px"><img src="/IMG_7986.jpeg" alt="VFL" style="width:44px;height:44px;object-fit:cover;border-radius:11px;border:1px solid rgba(215,173,98,.45)"><div><div class="brand">VFL</div><div class="sub">Virtual Football League</div></div></div></div><div class="sub">2026/27</div></header><div class="winterbar"><div class="countdown" id="countdown">До Нового года</div><div class="snow-controls" aria-label="Интенсивность снега"><button data-snow="light">Лёгкий</button><button data-snow="medium" class="active">Средний</button><button data-snow="strong">Сильный</button><button data-snow="off">Выкл.</button></div></div>
+<header class="top"><div><div style="display:flex;align-items:center;gap:11px"><img src="/IMG_7986.jpeg" alt="VFL" style="width:44px;height:44px;object-fit:cover;border-radius:11px;border:1px solid rgba(215,173,98,.45)"><div><div class="brand">VFL</div><div class="sub">Virtual Football League · 2026/27</div></div></div></div><div class="tg-profile" id="tgProfile"><div class="tg-avatar" id="tgAvatar">V</div><div class="tg-user-meta"><strong id="tgName">Гость</strong><small id="tgRole">Открой в Telegram</small></div></div></header><div class="winterbar"><div class="countdown" id="countdown">До Нового года</div><div class="snow-controls" aria-label="Интенсивность снега"><button data-snow="light">Лёгкий</button><button data-snow="medium" class="active">Средний</button><button data-snow="strong">Сильный</button><button data-snow="off">Выкл.</button></div></div>
 <nav class="nav" id="nav"><button class="active" data-tab="clubs">Клубы</button><button data-tab="table">Таблица</button><button data-tab="matches">Матчи</button><button data-tab="stats">Статистика</button></nav>
 <section class="hero"><div class="eyebrow">✦ Season 2026/27 · Winter Edition</div><h1>Virtual Football League</h1><p>Клубы, матчи и статистика сезона в одном месте.</p></section>
 <section class="section" id="view"></section>
 <div class="footer">VFL · Virtual Football League</div>
 </main>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script>
 const API='https://vfl-api.damal-mas123456789.workers.dev/api';
 const snowLevels={light:{opacity:.45,speed:'30s'},medium:{opacity:1,speed:'18s'},strong:{opacity:1,speed:'9s'},off:{opacity:0,speed:'18s'}};
@@ -74,6 +84,21 @@ function setSnow(level){const v=snowLevels[level]||snowLevels.medium;document.bo
 document.querySelector('.snow-controls').addEventListener('click',e=>{const b=e.target.closest('[data-snow]');if(b)setSnow(b.dataset.snow)});
 function updateCountdown(){const now=new Date(),next=new Date(now.getFullYear()+1,0,1),days=Math.ceil((next-now)/86400000),el=document.querySelector('#countdown');if(el)el.textContent='До Нового года · '+days+' д'}
 try{setSnow(localStorage.getItem('vfl-snow')||'medium')}catch(e){setSnow('medium')}updateCountdown();
+
+const MAIN_ADMIN_IDS=new Set(['1127274713','8704961764']);
+function initTelegramProfile(){
+ const tg=window.Telegram?.WebApp;
+ if(tg){tg.ready();tg.expand()}
+ const user=tg?.initDataUnsafe?.user;
+ const name=user?[user.first_name,user.last_name].filter(Boolean).join(' '):'Гость';
+ const role=user?(MAIN_ADMIN_IDS.has(String(user.id))?'Главный администратор':'Участник'):'Открой в Telegram';
+ $('#tgName').textContent=name;
+ $('#tgRole').textContent=user?(user.username?'@'+user.username+' · '+role:role):role;
+ const avatar=$('#tgAvatar');
+ if(user?.photo_url){avatar.innerHTML='<img src="'+esc(user.photo_url)+'" alt="">'}
+ else avatar.textContent=user?(user.first_name||'V').slice(0,1).toUpperCase():'V';
+}
+
 let clubs=[],competitions=[],matches=[],activeTab='clubs',selectedClub='',selectedCompetition='',leaderType='goals';
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const api=async path=>{const r=await fetch(API+path);if(!r.ok)throw new Error('API '+r.status);return r.json()};
@@ -93,5 +118,6 @@ async function render(){const v=$('#view');v.innerHTML='<div class="panel empty"
 $('#nav').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;activeTab=b.dataset.tab;$('#nav').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));selectedClub='';render()});
 $('#view').addEventListener('click',e=>{const c=e.target.closest('[data-club]');if(c){selectedClub=c.dataset.club;render()}if(e.target.id==='back'){selectedClub='';render()}const s=e.target.closest('[data-stat]');if(s){leaderType=s.dataset.stat;render()}});
 $('#view').addEventListener('change',e=>{if(e.target.id==='competition'){selectedCompetition=e.target.value;render()}});
+initTelegramProfile();
 (async()=>{try{[clubs,competitions]=await Promise.all([api('/clubs').then(x=>x.clubs||[]),api('/competitions').then(x=>x.competitions||[])]);matches=(await api('/matches')).matches||[];render()}catch(e){$('#view').innerHTML='<div class="panel empty">VFL API пока недоступен: '+esc(e.message)+'</div>'}})();
 </script></body></html>
