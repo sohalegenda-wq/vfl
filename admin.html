@@ -45,6 +45,23 @@ input,select,textarea{background:#0d0e0c;border:1px solid #393a34;border-radius:
 .status{background:#191a17;border:1px solid #3a3b34;border-radius:3px;color:#e1c58f}
 .logo-preview{border-radius:3px;background:#191a17;border-color:#393a34}
 .hint{color:#858780}
+
+/* VFL admin colour pass */
+:root{--ink:#f1f5f8;--muted:#a7b3c1;--line:#304456;--gold:#e0b96f;--gold-light:#f0d39a}
+body{background:radial-gradient(ellipse at 82% 0%,#1b3448 0%,#121e2a 38%,#101720 78%);color:#f1f5f8}
+.top{background:rgba(14,22,31,.96);border-bottom-color:#304456}
+.brand{color:#f0cf8b}
+.panel{background:linear-gradient(145deg,#1b2a39,#17222e);border-color:#34495c}
+h2{color:#edf4fa}
+label,.hint{color:#a7b8c8}
+input,select,textarea{background:#142331;border-color:#3b566b;color:#f1f5f8}
+.btn{background:#203448;border-color:#426079;color:#eaf2f7}
+.btn.primary{background:#65c8e7;border-color:#65c8e7;color:#10202b}
+.tabs{border-bottom-color:#304456}
+.tabs button{color:#a9b8c6}
+.tabs button.active{color:#76d2ec;border-bottom-color:#65c8e7}
+.status{background:#20384a;border-color:#3b6479;color:#8bdcf1}
+.logo-preview{background:#20384a;border-color:#45647a;color:#8bdcf1}
 </style></head><body><main class="wrap">
 <header class="top"><div><div style="display:flex;align-items:center;gap:10px"><img src="/IMG_7986.jpeg" alt="VFL" style="width:38px;height:38px;object-fit:cover;border-radius:9px;border:1px solid rgba(215,173,98,.45)"><div class="brand">VFL Admin</div></div><small>Управление лигой</small></div><a href="/" target="_top" style="color:var(--blue);font-weight:800">Открыть сайт ↗</a></header>
 <section class="panel" id="auth"><h2>Доступ администратора</h2><label>ADMIN_TOKEN / токен администратора</label><input id="token" type="password" autocomplete="current-password" placeholder="Bearer token"><div class="actions"><button class="btn primary" id="connect">Войти</button></div><div class="hint">Токен хранится только в текущей вкладке браузера.</div></section>
