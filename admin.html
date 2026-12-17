@@ -21,6 +21,8 @@ label{margin:15px 0 7px;font-size:12px;letter-spacing:.02em}
 .hint{line-height:1.55}
 @media(max-width:520px){.wrap{padding-left:14px;padding-right:14px}.top{margin-left:-14px;margin-right:-14px;padding-left:14px;padding-right:14px}.panel{padding:17px}.row{grid-template-columns:1fr}}
 
+
+.logo-upload{display:flex;align-items:center;gap:14px;margin-top:8px}.logo-preview{width:78px;height:78px;flex:none;display:grid;place-items:center;border-radius:17px;border:1px solid rgba(215,173,98,.35);background:#211a10;color:#f2d79f;font-weight:900;overflow:hidden}.logo-preview img{width:100%;height:100%;object-fit:contain}.logo-tools{min-width:0;flex:1}.logo-tools input{margin-bottom:8px}.logo-tools input[type=file]{font-size:12px;padding:9px}.logo-tools .btn{padding:8px 12px;font-size:12px}@media(max-width:430px){.logo-upload{align-items:flex-start}.logo-preview{width:66px;height:66px}}
 </style></head><body><main class="wrap">
 <header class="top"><div><div style="display:flex;align-items:center;gap:10px"><img src="/IMG_7986.jpeg" alt="VFL" style="width:38px;height:38px;object-fit:cover;border-radius:9px;border:1px solid rgba(215,173,98,.45)"><div class="brand">VFL Admin</div></div><small>Управление лигой</small></div><a href="/" style="color:var(--blue);font-weight:800">Открыть сайт ↗</a></header>
 <section class="panel" id="auth"><h2>Доступ администратора</h2><label>ADMIN_TOKEN / токен администратора</label><input id="token" type="password" autocomplete="current-password" placeholder="Bearer token"><div class="actions"><button class="btn primary" id="connect">Войти</button></div><div class="hint">Токен хранится только в текущей вкладке браузера.</div></section>
@@ -30,7 +32,16 @@ label{margin:15px 0 7px;font-size:12px;letter-spacing:.02em}
 <section class="panel" id="clubs">
 <h2>Клубы и составы</h2><label>Клуб</label><select id="clubSelect"><option value="">Новый клуб</option></select>
 <div class="row"><div><label>Название</label><input id="clubName"></div><div><label>Короткое название</label><input id="clubShort"></div><div><label>Страна</label><input id="clubCountry"></div><div><label>Город</label><input id="clubCity"></div><div><label>Стадион</label><input id="clubStadium"></div><div><label>Схема</label><input id="clubFormation" value="4-3-3"></div></div>
-<label>HTTPS-ссылка на логотип клуба</label><input id="clubLogo" placeholder="https://.../club.png">
+<label>Логотип клуба</label>
+<div class="logo-upload">
+  <div class="logo-preview" id="logoPreview">VFL</div>
+  <div class="logo-tools">
+    <input id="clubLogoFile" type="file" accept="image/png,image/jpeg,image/webp">
+    <input id="clubLogo" placeholder="Или вставь HTTPS-ссылку на логотип">
+    <button class="btn" type="button" id="clearLogo">Убрать логотип</button>
+  </div>
+</div>
+<p class="hint">PNG, JPG или WebP. Изображение автоматически уменьшается и сохраняется вместе с клубом.</p>
 <label>Тактика / описание</label><textarea id="clubTactic" style="min-height:70px"></textarea>
 <label>Игроки, по одному на строку: имя|позиция|номер|HTTPS-фото</label><textarea id="players" placeholder="Player Name|CM|8|https://example.com/player.png"></textarea>
 <label>Запасные в том же формате</label><textarea id="subs" style="min-height:80px"></textarea>
@@ -53,7 +64,7 @@ label{margin:15px 0 7px;font-size:12px;letter-spacing:.02em}
 </section>
 </div></main>
 <script>
-const API='https://vfl-api.damal-mas123456789.workers.dev/api';let token='',clubs=[],competitions=[],matches=[];
+const API='https://vfl-api.damal-mas123456789.workers.dev/api';let token='',clubs=[],competitions=[],matches=[],uploadedLogo='';
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function req(path,method='GET',data){const r=await fetch(API+path,{method,headers:{'content-type':'application/json','authorization':'Bearer '+token},...(data?{body:JSON.stringify(data)}:{})});const x=await r.json().catch(()=>({}));if(!r.ok)throw Error(x.error||'HTTP '+r.status);return x}
 function say(t){$('#status').textContent=t;$('#status').classList.remove('hidden')}
@@ -63,8 +74,14 @@ function fillSelect(sel,items,placeholder){$(sel).innerHTML='<option value="">'+
 async function load(){[clubs,competitions,matches]=await Promise.all([req('/clubs').then(x=>x.clubs||[]),req('/competitions').then(x=>x.competitions||[]),req('/matches').then(x=>x.matches||[])]);fillSelect('#clubSelect',clubs,'Новый клуб');fillSelect('#competitionSelect',competitions,'Новый турнир');fillSelect('#memberCompetition',competitions,'Выбери турнир');fillSelect('#memberClub',clubs,'Выбери клуб');fillSelect('#matchCompetition',competitions,'Без турнира');fillSelect('#homeClub',clubs,'Выбери клуб');fillSelect('#awayClub',clubs,'Выбери клуб');fillSelect('#matchSelect',matches.map(m=>({...m,name:(m.home_name||'Клуб')+' — '+(m.away_name||'Клуб')+' · '+(m.kickoff||'без даты')})),'Выбери матч')}
 $('#connect').onclick=async()=>{token=$('#token').value.trim();if(!token)return say('Введи токен.');try{await req('/admin/overview');$('#auth').classList.add('hidden');$('#app').classList.remove('hidden');await load();say('Подключено.')}catch(e){say('Ошибка доступа: '+e.message)}};
 $('#tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;$('#tabs').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));['clubs','competitions','matches'].forEach(id=>$('#'+id).classList.toggle('hidden',id!==b.dataset.tab))};
-$('#clubSelect').onchange=()=>{const c=clubs.find(x=>x.id===$('#clubSelect').value);$('#clubName').value=c?.name||'';$('#clubShort').value=c?.short_name||'';$('#clubCountry').value=c?.country||'';$('#clubCity').value=c?.city||'';$('#clubStadium').value=c?.stadium||'';$('#clubFormation').value=c?.formation||'4-3-3';$('#clubLogo').value=c?.squad?.logo_url||'';$('#clubTactic').value=c?.tactic||'';$('#players').value=lines(c?.squad?.players||[]);$('#subs').value=lines(c?.squad?.substitutes||[])};
-$('#saveClub').onclick=async()=>{try{const id=$('#clubSelect').value,data={name:$('#clubName').value.trim(),short_name:$('#clubShort').value,country:$('#clubCountry').value,city:$('#clubCity').value,stadium:$('#clubStadium').value,formation:$('#clubFormation').value,tactic:$('#clubTactic').value,squad:{logo_url:$('#clubLogo').value.trim(),players:parsePlayers($('#players').value),substitutes:parsePlayers($('#subs').value)}};if(!data.name)throw Error('Укажи название клуба');await req('/admin/clubs'+(id?'/'+id:''),id?'PUT':'POST',data);await load();say('Клуб сохранён.')}catch(e){say(e.message)}};
+function showLogo(src){const p=$('#logoPreview');p.innerHTML=src?'<img src="'+esc(src)+'" alt="Логотип клуба">':'VFL'}
+function setLogo(src){uploadedLogo='';$('#clubLogo').value=src||'';showLogo(src||'')}
+$('#clubLogo').addEventListener('input',()=>{uploadedLogo='';showLogo($('#clubLogo').value.trim())});
+$('#clubLogoFile').addEventListener('change',async()=>{const file=$('#clubLogoFile').files?.[0];if(!file)return;if(!['image/png','image/jpeg','image/webp'].includes(file.type)){say('Выбери PNG, JPG или WebP.');return}try{const data=await imageToLogo(file);uploadedLogo=data;$('#clubLogo').value=data;showLogo(data)}catch(e){say('Не удалось обработать изображение: '+e.message)}});
+$('#clearLogo').onclick=()=>{$('#clubLogoFile').value='';setLogo('')};
+async function imageToLogo(file){const source=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error('Ошибка чтения файла'));reader.readAsDataURL(file)});const img=await new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>resolve(image);image.onerror=()=>reject(new Error('Файл изображения повреждён'));image.src=source});const scale=Math.min(1,320/Math.max(img.width,img.height));const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);let quality=.82,result=canvas.toDataURL('image/webp',quality);while(result.length>115000&&quality>.4){quality-=.08;result=canvas.toDataURL('image/webp',quality)}if(result.length>115000)throw new Error('Логотип слишком большой. Выбери изображение попроще.');return result}
+$('#clubSelect').onchange=()=>{const c=clubs.find(x=>x.id===$('#clubSelect').value);$('#clubName').value=c?.name||'';$('#clubShort').value=c?.short_name||'';$('#clubCountry').value=c?.country||'';$('#clubCity').value=c?.city||'';$('#clubStadium').value=c?.stadium||'';$('#clubFormation').value=c?.formation||'4-3-3';$('#clubLogoFile').value='';setLogo(c?.squad?.logo_url||'');$('#clubTactic').value=c?.tactic||'';$('#players').value=lines(c?.squad?.players||[]);$('#subs').value=lines(c?.squad?.substitutes||[])};
+$('#saveClub').onclick=async()=>{try{const id=$('#clubSelect').value,data={name:$('#clubName').value.trim(),short_name:$('#clubShort').value,country:$('#clubCountry').value,city:$('#clubCity').value,stadium:$('#clubStadium').value,formation:$('#clubFormation').value,tactic:$('#clubTactic').value,squad:{logo_url:($('#clubLogo').value.trim()),players:parsePlayers($('#players').value),substitutes:parsePlayers($('#subs').value)}};if(!data.name)throw Error('Укажи название клуба');await req('/admin/clubs'+(id?'/'+id:''),id?'PUT':'POST',data);await load();say('Клуб сохранён.')}catch(e){say(e.message)}};
 $('#competitionSelect').onchange=()=>{const c=competitions.find(x=>x.id===$('#competitionSelect').value);$('#competitionName').value=c?.name||'';$('#competitionSeason').value=c?.season||'2026/27';$('#competitionCategory').value=c?.category||'league';$('#competitionStatus').value=c?.status||'upcoming'};
 $('#saveCompetition').onclick=async()=>{try{const data={name:$('#competitionName').value.trim(),season:$('#competitionSeason').value,status:$('#competitionStatus').value,category:$('#competitionCategory').value};if(!data.name)throw Error('Укажи название турнира');await req('/admin/competitions','POST',data);await load();say('Турнир создан.')}catch(e){say(e.message)}};
 $('#addMember').onclick=async()=>{try{const c=$('#memberCompetition').value,club_id=$('#memberClub').value;if(!c||!club_id)throw Error('Выбери турнир и клуб');await req('/admin/competitions/'+c+'/clubs','POST',{club_id});say('Клуб добавлен в турнир.')}catch(e){say(e.message)}};
