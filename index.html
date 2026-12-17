@@ -67,6 +67,60 @@ body:before,body:after{content:"";position:fixed;inset:-110px 0 0;pointer-events
 .tg-user-meta small{margin-top:3px;max-width:125px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;color:var(--gold)}
 @media(max-width:390px){.tg-profile{max-width:45%;gap:6px}.tg-user-meta strong{max-width:88px;font-size:11px}.tg-user-meta small{max-width:88px;font-size:9px}.tg-avatar{width:32px;height:32px}}
 
+
+/* VFL editorial redesign */
+:root{--ink:#f0f0ed;--muted:#92938f;--line:#292a27;--gold:#c5a46a;--gold-light:#e1c58f;--surface:#151614;--canvas:#0b0c0b}
+body{background:#0b0c0b;color:var(--ink)}
+body:before,body:after{display:none!important}
+.wrap{max-width:820px;padding-bottom:100px}
+.top{background:#0b0c0b;border-bottom:1px solid #292a27;backdrop-filter:none}
+.top:after{display:none}
+.brand{color:#e1c58f;text-shadow:none;letter-spacing:.08em}
+.winterbar{border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;box-shadow:none;padding:12px 0}
+.countdown{color:#c5a46a}
+.snow-controls button{border-radius:3px;background:#151614;border-color:#343530}
+.snow-controls button.active{background:#c5a46a;color:#111}
+.hero{margin:24px 0 30px;padding:25px 0 22px;border:0;border-top:1px solid #66553a;border-bottom:1px solid #292a27;border-radius:0;background:transparent;box-shadow:none;min-height:0;overflow:visible}
+.hero:before,.hero:after{display:none}
+.eyebrow{letter-spacing:.12em;color:#c5a46a}
+.hero h1{font-size:clamp(29px,6vw,42px);font-weight:760;letter-spacing:-1.5px;color:#f2f1ec;text-shadow:none;max-width:580px}
+.hero p{color:#a5a59f;max-width:440px}
+.section{margin-top:30px}
+.section-head{border:0;border-bottom:1px solid #343530;border-image:none;padding:0 0 11px;margin-bottom:14px}
+.section h2{font-size:19px;letter-spacing:-.25px;color:#f0f0ed}
+.panel,.grid,.player{background:#121311;border:1px solid #292a27;border-radius:5px;box-shadow:none}
+.panel{padding:16px}
+.panel:before{display:none}
+.grid{display:flex;gap:0}
+.club{min-height:0;padding:14px 12px;border-radius:0;border:0;border-bottom:1px solid #292a27;background:transparent;box-shadow:none}
+.club:last-child{border-bottom:0}
+.club:hover{background:#191a17}
+.club .crest{border-radius:3px;background:#20211e;border-color:#393a34}
+.club img,.club .crest{width:40px;height:40px}
+.club strong{font-size:14px;color:#eee}
+.club small{color:#92938f}
+.select{border-radius:3px;background:#111210;border-color:#393a34}
+.club-head{border-bottom:1px solid #292a27}
+.club-head h3{color:#f0f0ed}
+.role{color:#c5a46a}
+.player{border-radius:4px;padding:8px;background:#151614}
+.player-photo{border-radius:3px;background:#20211e}
+.table{font-variant-numeric:tabular-nums}
+.table th{color:#9c9d97}
+.table td{border-color:#292a27;color:#e5e5df}
+.team-cell img{border-radius:2px;background:transparent}
+.match{border-color:#292a27}
+.score{color:#e1c58f}
+.leaders button,.pill{border-radius:3px;background:#171815;border-color:#393a34;color:#c7c7c0}
+.leaders button.active{background:#c5a46a;color:#111;border-color:#c5a46a}
+.value{color:#e1c58f}
+.nav{background:#0b0c0b;border-top:1px solid #292a27;backdrop-filter:none;gap:0}
+.nav button{border-radius:3px;color:#92938f;font-weight:650}
+.nav button.active{background:#c5a46a;color:#111}
+.footer{color:#686a64}
+button:focus-visible,select:focus-visible{outline-color:#c5a46a}
+@media(min-width:650px){.hero{padding:30px 0}.hero h1{font-size:42px}}
+@media(max-width:430px){.winterbar{display:flex;flex-direction:column;align-items:flex-start}.snow-controls{display:none}}
 </style>
 </head>
 <body><main class="wrap">
